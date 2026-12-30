@@ -75,3 +75,14 @@ Run via `scripts/run_benchmarks.py` (ResNet-18 uses pretrained ImageNet weights;
 ## Note on CUDA 12 Shared Libraries
 
 When invoking `--provider cuda` on hosts without system-wide CUDA 12 libs, prepend `third_party/onnxruntime/lib` and your Python env's `nvidia/*/lib` directories (`libcudart.so.12`, `libcudnn*.so.9`, `libcublas*.so.12`) to `LD_LIBRARY_PATH`.
+
+## Precision & Reliability Eval Suite
+
+All JSONL artifacts emitted by `quant-regress-ort` (`action_l1_error`, `action_l2_error`, `action_linf_error`, `xyz_pos_mae`, `rot_mae`, `gripper_flip`, `kl_divergence`, `js_divergence`, `logit_l2_error`) are natively recognized as lower-is-better in [`quant-regress`](https://github.com/DawnofGenX/quant-regress) `v2.1.0+` without manual `--lower-is-better` flags.
+
+| Repository | Layer | Headline Result |
+|---|---|---|
+| **[`quant-regress`](https://github.com/DawnofGenX/quant-regress)** (`PyPI 2.1.0`) | Zero-GPU paired CI gate + BFCL v3/v4 adapter | `Qwen3-4B` Weight×KV: `15/0` one-way abstention collapse on `irrelevance` |
+| **[`mcp-chaos`](https://github.com/DawnofGenX/mcp-chaos)** (`PyPI 0.1.0`) | Wire-level JSON-RPC fault-injection proxy + Inspect AI plugin | `Qwen3-4B` Colab T4: `95% → 65%` pass (`p=0.03125`), unauthorized `$5,000` transfer |
+| **[`quant-regress-ort`](https://github.com/DawnofGenX/quant-regress-ort)** (C++20) | ONNX Runtime `v1.32.0` CPU/CUDA precision backend | `2.67×` CPU QDQ INT8 ResNet-18 speedup vs. CUDA `Memcpy` fallback |
+| **[`libero-vla-quant-suite`](https://github.com/DawnofGenX/libero-vla-quant-suite)** (Docker/OSMesa) | Observation-aligned LIBERO quantized-VLA precision suite | `SmolVLA` RTX 5090 Laptop 24 GB: `BF16` `100%` → `INT8` `48%` → `NF4` `2%` |
