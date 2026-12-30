@@ -1,0 +1,12 @@
+third_party/onnxruntime/
+build/
+runs/
+models/
+datasets/
+*.onnx
+*.bin
+*.npy
+*.tgz
+__pycache__/
+*.pyc
+.venv/

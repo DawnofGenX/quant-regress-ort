@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch ONNX Runtime CPU SDK v1.32.0
+        run: ./scripts/fetch_ort.sh --cpu
+
+      - name: Configure and build (C++20)
+        run: |
+          cmake -S . -B build -G Ninja -DORT_ROOT="$PWD/third_party/onnxruntime" -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+
+      - name: Run CTest unit suite
+        run: ctest --test-dir build --output-on-failure
+
+      - name: CLI smoke check
+        run: ./build/quant-regress-ort --help
