@@ -16,8 +16,8 @@ jobs:
 
       - name: Configure and build (C++20)
         run: |
-          cmake -S . -B build -G Ninja -DORT_ROOT="$PWD/third_party/onnxruntime" -DCMAKE_BUILD_TYPE=Release
-          cmake --build build
+          cmake -S . -B build -DORT_ROOT="$PWD/third_party/onnxruntime" -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
 
       - name: Run CTest unit suite
         run: ctest --test-dir build --output-on-failure

@@ -2,7 +2,7 @@
 
 Standalone C++20 **ONNX Runtime (`v1.32.0`)** inference and paired-precision regression backend that emits strict `quant-regress` v2 Generic JSONL artifacts (`baseline.jsonl`, `candidate.jsonl`) plus structured run summaries (`compare_summary.json`).
 
-Keeping this native engine outside [`quant-regress`](../quant-regress) preserves `quant-regress`'s zero-GPU, `numpy>=1.24`-only core.
+Keeping this native engine outside [`quant-regress`](https://github.com/DawnofGenX/quant-regress) preserves `quant-regress`'s zero-GPU, `numpy>=1.24`-only core.
 
 ## Features
 
